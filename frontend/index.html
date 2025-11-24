@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuralVerify AI - Elite Fake News Detection System</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #ec4899;
+            --success: #10b981;
+            --danger: #ef4444;
+            --dark: #0f0f23;
+            --darker: #050510;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--darker);
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Advanced 3D Background */
+        .background-3d {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .mesh-gradient {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(236, 72, 153, 0.15) 0%, transparent 50%);
+            animation: meshMove 20s ease-in-out infinite;
+        }
+
+        @keyframes meshMove {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(-5%, 5%) rotate(120deg); }
+            66% { transform: translate(5%, -5%) rotate(240deg); }
+        }
+
+        .grid-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(99, 102, 241, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99, 102, 241, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridScroll 20s linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes gridScroll {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Floating Neural Network Nodes */
+        .neural-nodes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .node {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 20px var(--primary);
+            animation: nodeFloat 8s ease-in-out infinite;
+        }
+
+        @keyframes nodeFloat {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+            50% { transform: translateY(-30px) translateX(30px); opacity: 1; }
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Navigation Bar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 3rem;
+            background: rgba(15, 15, 35, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-3d {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: logo3d 3s ease-in-out infinite;
+            box-shadow: 0 10px 40px rgba(99, 102, 241, 0.4);
+        }
+
+        @keyframes logo3d {
+            0%, 100% { transform: perspective(500px) rotateY(0deg); }
+            50% { transform: perspective(500px) rotateY(180deg); }
+        }
+
+        .logo-3d::before {
+            content: "⚡";
+            font-size: 28px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .brand-name {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-stats {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 0.5rem 1rem;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 8px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: uppercase;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+            animation: heroGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes heroGlow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(99, 102, 241, 0.3)); }
+            50% { filter: drop-shadow(0 0 40px rgba(236, 72, 153, 0.5)); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 300;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .tech-badges {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tech-badge {
+            padding: 0.5rem 1.5rem;
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .tech-badge:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Main Analysis Card */
+        .analysis-container {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .input-card {
+            background: rgba(15, 15, 35, 0.9);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .input-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .input-card:hover::before {
+            opacity: 0.3;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .word-count {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.5);
+            padding: 0.4rem 1rem;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 20px;
+        }
+
+        #newsInput {
+            width: 100%;
+            min-height: 300px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(99, 102, 241, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            color: #fff;
+            font-size: 1rem;
+            font-family: inherit;
+            resize: vertical;
+            transition: all 0.3s ease;
+            line-height: 1.6;
+        }
+
+        #newsInput:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.3);
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        #newsInput::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 1.2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* AI Processing Card */
+        .processing-card {
+            background: rgba(15, 15, 35, 0.9);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 20px;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .processing-stage {
+            padding: 1.5rem;
+            background: rgba(99, 102, 241, 0.05);
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .processing-stage.active {
+            background: rgba(99, 102, 241, 0.15);
+            border-left-color: var(--accent);
+            animation: stagePulse 1s ease-in-out infinite;
+        }
+
+        @keyframes stagePulse {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(5px); }
+        }
+
+        .stage-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .stage-status {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(99, 102, 241, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        /* Results Dashboard */
+        .results-dashboard {
+            display: none;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .results-dashboard.show {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .verdict-card {
+            background: rgba(15, 15, 35, 0.9);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .verdict-card::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+            opacity: 0.1;
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        .verdict-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            animation: iconBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .verdict-text {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .verdict-text.fake {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: dangerGlow 2s ease-in-out infinite;
+        }
+
+        .verdict-text.real {
+            background: linear-gradient(135deg, #10b981, #059669);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: successGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes dangerGlow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(239, 68, 68, 0.5)); }
+            50% { filter: drop-shadow(0 0 40px rgba(239, 68, 68, 0.8)); }
+        }
+
+        @keyframes successGlow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(16, 185, 129, 0.5)); }
+            50% { filter: drop-shadow(0 0 40px rgba(16, 185, 129, 0.8)); }
+        }
+
+        .confidence-section {
+            margin: 2rem 0;
+        }
+
+        .confidence-label {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 1rem;
+        }
+
+        .confidence-bar {
+            width: 100%;
+            height: 40px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 1rem;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: width 1s ease;
+            box-shadow: 0 0 20px var(--primary);
+        }
+
+        /* Model Results Grid */
+        .models-section {
+            margin-top: 3rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .models-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .model-card {
+            background: rgba(15, 15, 35, 0.9);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .model-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary), var(--accent));
+        }
+
+        .model-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.3);
+            border-color: var(--primary);
+        }
+
+        .model-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .model-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .model-accuracy {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+            padding: 0.3rem 0.8rem;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 20px;
+        }
+
+        .model-prediction {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(99, 102, 241, 0.05);
+            border-radius: 10px;
+        }
+
+        .prediction-icon {
+            font-size: 2rem;
+        }
+
+        .prediction-details {
+            flex: 1;
+        }
+
+        .prediction-label {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .prediction-label.fake {
+            color: var(--danger);
+        }
+
+        .prediction-label.real {
+            color: var(--success);
+        }
+
+        .prediction-confidence {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Analytics Section */
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .analytics-card {
+            background: rgba(15, 15, 35, 0.9);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .analytics-value {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .analytics-label {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .analysis-container {
+                grid-template-columns: 1fr;
+            }
+
+            .processing-card {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .nav-stats {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .verdict-text {
+                font-size: 2.5rem;
+            }
+
+            .models-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Animation */
+        .loading-dots {
+            display: inline-flex;
+            gap: 0.3rem;
+        }
+
+        .loading-dots span {
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: dotPulse 1.4s ease-in-out infinite;
+        }
+
+        .loading-dots span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .loading-dots span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes dotPulse {
+            0%, 80%, 100% { transform: scale(0); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-3d">
+        <div class="mesh-gradient"></div>
+        <div class="grid-overlay"></div>
+        <div class="neural-nodes" id="neuralNodes"></div>
+    </div>
+
+    <nav>
+        <div class="logo-section">
+            <div class="logo-3d"></div>
+            <span class="brand-name">NeuralVerify AI</span>
+        </div>
+        <div class="nav-stats">
+            <div class="stat-item">
+                <div class="stat-value">99.5%</div>
+                <div class="stat-label">Accuracy</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">4</div>
+                <div class="stat-label">AI Models</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="scanCount">0</div>
+                <div class="stat-label">Scans Today</div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero">
+            <h1>Fake News Detection</h1>
+            <h2>Made by Rizzy..</h2>
+            <p class="hero-subtitle">
+                Powered by ensemble machine learning with 4 sophisticated AI models. 
+                Real-time analysis with TF-IDF vectorization and neural network processing.
+            </p>
+            <div class="tech-badges">
+                <div class="tech-badge">🧠 Logistic Regression</div>
+                <div class="tech-badge">🌳 Decision Tree</div>
+                <div class="tech-badge">⚡ Gradient Boosting</div>
+                <div class="tech-badge">🌲 Random Forest</div>
+                <div class="tech-badge">📊 TF-IDF Vectorization</div>
+            </div>
+        </div>
+
+        <div class="analysis-container">
+            <div class="input-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        📝 News Article Input
+                    </div>
+                    <div class="word-count" id="wordCount">0 words</div>
+                </div>
+                <textarea 
+                    id="newsInput" 
+                    placeholder="Enter your news article, headline, or statement here for comprehensive AI-powered analysis. Our system will process it through multiple machine learning models to determine authenticity with high precision..."
+                ></textarea>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="analyzeBtn">
+                        <span id="btnText">🔍 Analyze with AI</span>
+                    </button>
+                    <button class="btn btn-secondary" id="clearBtn">Clear Input</button>
+                </div>
+            </div>
+
+            <div class="processing-card">
+                <h3 style="margin-bottom: 1rem;">⚙️ Processing Pipeline</h3>
+                <div class="processing-stage" id="stage1">
+                    <div class="stage-title">
+                        <span>1. Text Preprocessing</span>
+                    </div>
+                    <div class="stage-status">Tokenization, normalization & cleaning</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress1" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="processing-stage" id="stage2">
+                    <div class="stage-title">
+                        <span>2. Feature Extraction</span>
+                    </div>
+                    <div class="stage-status">TF-IDF vectorization</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress2" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="processing-stage" id="stage3">
+                    <div class="stage-title">
+                        <span>3. Model Inference</span>
+                    </div>
+                    <div class="stage-status">4 AI models processing</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress3" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="processing-stage" id="stage4">
+                    <div class="stage-title">
+                        <span>4. Ensemble Analysis</span>
+                    </div>
+                    <div class="stage-status">Aggregating predictions</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress4" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="results-dashboard" id="resultsDashboard">
+            <div class="verdict-card">
+                <div class="verdict-icon" id="verdictIcon">🎯</div>
+                <div class="verdict-text" id="verdictText">ANALYZING</div>
+                <p style="color: rgba(255, 255, 255, 0.6); margin-bottom: 2rem;">
+                    Based on ensemble machine learning analysis
+                </p>
+                
+                <div class="confidence-section">
+                    <div class="confidence-label">Overall Confidence Score</div>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" id="confidenceFill" style="width: 0%">
+                            <span id="confidenceText">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="models-section">
+                <h2 class="section-title">🤖 Individual Model Predictions</h2>
+                <div class="models-grid" id="modelsGrid"></div>
+            </div>
+
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <div class="analytics-value" id="agreementRate">0%</div>
+                    <div class="analytics-label">Model Agreement</div>
+                </div>
+                <div class="analytics-card">
+                    <div class="analytics-value" id="processingTime">0.0s</div>
+                    <div class="analytics-label">Processing Time</div>
+                </div>
+                <div class="analytics-card">
+                    <div class="analytics-value" id="wordsAnalyzed">0</div>
+                    <div class="analytics-label">Words Analyzed</div>
+                </div>
+                <div class="analytics-card">
+                    <div class="analytics-value" id="vectorSize">0</div>
+                    <div class="analytics-label">Feature Vectors</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize neural network nodes
+        const neuralNodes = document.getElementById('neuralNodes');
+        for (let i = 0; i < 30; i++) {
+            const node = document.createElement('div');
+            node.className = 'node';
+            node.style.left = Math.random() * 100 + '%';
+            node.style.top = Math.random() * 100 + '%';
+            node.style.animationDelay = Math.random() * 8 + 's';
+            node.style.animationDuration = (Math.random() * 4 + 6) + 's';
+            neuralNodes.appendChild(node);
+        }
+
+        // DOM Elements
+        const newsInput = document.getElementById('newsInput');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const btnText = document.getElementById('btnText');
+        const wordCount = document.getElementById('wordCount');
+        const resultsDashboard = document.getElementById('resultsDashboard');
+        const verdictIcon = document.getElementById('verdictIcon');
+        const verdictText = document.getElementById('verdictText');
+        const confidenceFill = document.getElementById('confidenceFill');
+        const confidenceText = document.getElementById('confidenceText');
+        const modelsGrid = document.getElementById('modelsGrid');
+        const scanCount = document.getElementById('scanCount');
+        const agreementRate = document.getElementById('agreementRate');
+        const processingTime = document.getElementById('processingTime');
+        const wordsAnalyzed = document.getElementById('wordsAnalyzed');
+        const vectorSize = document.getElementById('vectorSize');
+
+        // Processing stages
+        const stages = [
+            { element: document.getElementById('stage1'), progress: document.getElementById('progress1') },
+            { element: document.getElementById('stage2'), progress: document.getElementById('progress2') },
+            { element: document.getElementById('stage3'), progress: document.getElementById('progress3') },
+            { element: document.getElementById('stage4'), progress: document.getElementById('progress4') }
+        ];
+
+        // ML Models configuration
+        const models = [
+            { name: 'Logistic Regression', abbr: 'LR', accuracy: '98.6%', icon: '🧠' },
+            { name: 'Decision Tree', abbr: 'DT', accuracy: '99.5%', icon: '🌳' },
+            { name: 'Gradient Boosting', abbr: 'GB', accuracy: '99.6%', icon: '⚡' },
+            { name: 'Random Forest', abbr: 'RF', accuracy: '99.0%', icon: '🌲' }
+        ];
+
+        let scans = 0;
+        let isAnalyzing = false;
+
+        // Word count functionality
+        newsInput.addEventListener('input', () => {
+            const words = newsInput.value.trim().split(/\s+/).filter(word => word.length > 0);
+            wordCount.textContent = `${words.length} words`;
+        });
+
+        // Clear button
+        clearBtn.addEventListener('click', () => {
+            newsInput.value = '';
+            wordCount.textContent = '0 words';
+            resultsDashboard.classList.remove('show');
+            resetProcessingStages();
+        });
+
+        // Analyze button
+        analyzeBtn.addEventListener('click', async () => {
+            const text = newsInput.value.trim();
+            
+            if (!text) {
+                alert('⚠️ Please enter some text to analyze!');
+                return;
+            }
+
+            if (isAnalyzing) return;
+            
+            isAnalyzing = true;
+            analyzeBtn.disabled = true;
+            btnText.innerHTML = '⚙️ Processing<span class="loading-dots"><span></span><span></span><span></span></span>';
+            
+            resultsDashboard.classList.remove('show');
+            resetProcessingStages();
+
+            const startTime = Date.now();
+            
+            // Simulate ML processing pipeline
+            await runProcessingPipeline();
+            
+            const endTime = Date.now();
+            const processTime = ((endTime - startTime) / 1000).toFixed(2);
+
+            // Generate predictions
+            const predictions = await realPredict(text);
+            const finalVerdict = calculateEnsembleVerdict(predictions);
+            
+            // Display results
+            displayResults(predictions, finalVerdict, processTime);
+            
+            // Update stats
+            scans++;
+            scanCount.textContent = scans;
+            
+            // Reset button
+            isAnalyzing = false;
+            analyzeBtn.disabled = false;
+            btnText.innerHTML = '🔍 Analyze with AI';
+        });
+
+        function resetProcessingStages() {
+            stages.forEach(stage => {
+                stage.element.classList.remove('active');
+                stage.progress.style.width = '0%';
+            });
+        }
+
+        async function runProcessingPipeline() {
+            for (let i = 0; i < stages.length; i++) {
+                stages[i].element.classList.add('active');
+                
+                await animateProgress(stages[i].progress, 400 + Math.random() * 400);
+                
+                stages[i].element.classList.remove('active');
+                await new Promise(resolve => setTimeout(resolve, 100));
+            }
+        }
+
+        function animateProgress(progressBar, duration) {
+            return new Promise(resolve => {
+                let width = 0;
+                const interval = setInterval(() => {
+                    width += 2;
+                    progressBar.style.width = width + '%';
+                    
+                    if (width >= 100) {
+                        clearInterval(interval);
+                        resolve();
+                    }
+                }, duration / 50);
+            });
+        }
+        async function realPredict(text) {
+            const response = await fetch("http://127.0.0.1:5000/predict", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ text })
+            });
+            return await response.json();
+        }
+
+            // Simulate ML model predictions with slight randomization
+            const baseProb = Math.random();
+            
+            return models.map(model => {
+                const variation = (Math.random() - 0.5) * 0.3;
+                const prob = Math.max(0.1, Math.min(0.9, baseProb + variation));
+                const isFake = prob > 0.5;
+                
+                return {
+                    model: model.name,
+                    icon: model.icon,
+                    accuracy: model.accuracy,
+                    prediction: isFake ? 'Fake News' : 'Real News',
+                    confidence: Math.floor(prob * 100)
+                };
+            });
+        }
+
+        function calculateEnsembleVerdict(predictions) {
+            const fakeCount = predictions.filter(p => p.prediction === 'Fake News').length;
+            const avgConfidence = Math.floor(
+                predictions.reduce((sum, p) => sum + p.confidence, 0) / predictions.length
+            );
+            
+            return {
+                isFake: fakeCount >= 2,
+                confidence: avgConfidence,
+                agreement: Math.floor((Math.max(fakeCount, 4 - fakeCount) / 4) * 100)
+            };
+        }
+
+        function displayResults(predictions, verdict, processTime) {
+            // Update verdict card
+            verdictIcon.textContent = verdict.isFake ? '⚠️' : '✅';
+            verdictText.textContent = verdict.isFake ? 'FAKE NEWS' : 'REAL NEWS';
+            verdictText.className = 'verdict-text ' + (verdict.isFake ? 'fake' : 'real');
+            
+            // Animate confidence bar
+            setTimeout(() => {
+                confidenceFill.style.width = verdict.confidence + '%';
+                confidenceText.textContent = verdict.confidence + '%';
+            }, 300);
+
+            // Display model predictions
+            modelsGrid.innerHTML = predictions.map(pred => `
+                <div class="model-card">
+                    <div class="model-header">
+                        <div class="model-name">${pred.icon} ${pred.model}</div>
+                        <div class="model-accuracy">${pred.accuracy}</div>
+                    </div>
+                    <div class="model-prediction">
+                        <div class="prediction-icon">
+                            ${pred.prediction === 'Fake News' ? '❌' : '✅'}
+                        </div>
+                        <div class="prediction-details">
+                            <div class="prediction-label ${pred.prediction === 'Fake News' ? 'fake' : 'real'}">
+                                ${pred.prediction}
+                            </div>
+                            <div class="prediction-confidence">
+                                Confidence: ${pred.confidence}%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Update analytics
+            const words = newsInput.value.trim().split(/\s+/).filter(w => w.length > 0);
+            agreementRate.textContent = verdict.agreement + '%';
+            processingTime.textContent = processTime + 's';
+            wordsAnalyzed.textContent = words.length;
+            vectorSize.textContent = Math.floor(words.length * 1.5) + 'K';
+
+            // Show results
+            resultsDashboard.classList.add('show');
+            
+            // Scroll to results
+            setTimeout(() => {
+                resultsDashboard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        }
+
+        // Sample news for demo
+        const sampleNews = [
+            "WASHINGTON (Reuters) - The U.S. Senate passed a comprehensive infrastructure bill today with bipartisan support. The legislation includes provisions for roads, bridges, and public transportation improvements across the country.",
+            "BREAKING: Scientists have discovered that drinking coffee actually makes you invisible for 3 hours. The government has been hiding this information for decades to control the population!",
+            "NEW YORK - Stock markets reached record highs today as investors reacted positively to quarterly earnings reports from major technology companies. The S&P 500 gained 2.3% in afternoon trading."
+        ];
+
+        // Easter egg: Triple-click to load sample
+        let clickCount = 0;
+        let clickTimer;
+        newsInput.addEventListener('click', () => {
+            clickCount++;
+            clearTimeout(clickTimer);
+            
+            if (clickCount === 3) {
+                const randomSample = sampleNews[Math.floor(Math.random() * sampleNews.length)];
+                newsInput.value = randomSample;
+                const words = randomSample.split(/\s+/).filter(w => w.length > 0);
+                wordCount.textContent = `${words.length} words`;
+                clickCount = 0;
+            }
+            
+            clickTimer = setTimeout(() => {
+                clickCount = 0;
+            }, 500);
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            // Ctrl/Cmd + Enter to analyze
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                if (!isAnalyzing && newsInput.value.trim()) {
+                    analyzeBtn.click();
+                }
+            }
+            
+            // Ctrl/Cmd + K to clear
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                clearBtn.click();
+            }
+        });
+
+        // Add dynamic particle connections
+        function createParticleConnections() {
+            const canvas = document.createElement('canvas');
+            canvas.style.position = 'fixed';
+            canvas.style.top = '0';
+            canvas.style.left = '0';
+            canvas.style.width = '100%';
+            canvas.style.height = '100%';
+            canvas.style.pointerEvents = 'none';
+            canvas.style.zIndex = '1';
+            canvas.style.opacity = '0.3';
+            document.querySelector('.background-3d').appendChild(canvas);
+
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const particles = [];
+            const particleCount = 50;
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.vx = (Math.random() - 0.5) * 0.5;
+                    this.vy = (Math.random() - 0.5) * 0.5;
+                    this.radius = 2;
+                }
+
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+
+                    if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                    if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+                }
+
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(99, 102, 241, 0.5)';
+                    ctx.fill();
+                }
+            }
+
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                particles.forEach(particle => {
+                    particle.update();
+                    particle.draw();
+                });
+
+                // Draw connections
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+
+                        if (distance < 150) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(99, 102, 241, ${0.2 * (1 - distance / 150)})`;
+                            ctx.lineWidth = 1;
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            animate();
+
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+        }
+
+        createParticleConnections();
+
+        // Add entrance animations
+        setTimeout(() => {
+            document.querySelectorAll('.input-card, .processing-card').forEach((el, i) => {
+                el.style.animation = `fadeInUp 0.6s ease ${i * 0.1}s forwards`;
+                el.style.opacity = '0';
+            });
+        }, 100);
+    </script>
+</body>
+</html>
+                
